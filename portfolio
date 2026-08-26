@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imiebara Daminabo — Mechanical Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #FAFAF8;
+    --paper-dim: #F1F0EA;
+    --line: #DAD8CF;
+    --line-strong: #B9B6A9;
+    --ink: #1C1F26;
+    --ink-soft: #5B616B;
+    --blue: #2B4C7E;
+    --blue-soft: #7C93B3;
+    --rust: #C1440E;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:var(--blue); }
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- coordinate index nav ---------- */
+  .index-nav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(250,250,248,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .index-nav .wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:2px 18px;
+    padding-top:10px;
+    padding-bottom:10px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.04em;
+  }
+  .index-nav a{
+    color:var(--ink-soft);
+    text-decoration:none;
+    text-transform:uppercase;
+  }
+  .index-nav a:hover{ color:var(--blue); }
+  .index-nav .idx{ color:var(--blue-soft); margin-right:4px; }
+
+  /* ---------- title block header ---------- */
+  header.title-block{
+    padding:56px 0 0;
+  }
+  .tb-grid{
+    border:1.5px solid var(--ink);
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-rows:auto auto;
+  }
+  .tb-cell{
+    border-right:1px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding:14px 16px;
+  }
+  .tb-cell:last-child{ border-right:none; }
+  .tb-grid > .tb-cell:nth-child(4){ border-right:none; }
+  .tb-name{
+    grid-row:1 / 3;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    border-bottom:none;
+  }
+  .tb-name h1{
+    margin:0 0 6px;
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:clamp(24px, 4vw, 32px);
+    letter-spacing:0.01em;
+  }
+  .tb-name p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+  .tb-label{
+    display:block;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--blue-soft);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .tb-value{
+    font-family:var(--mono);
+    font-size:13px;
+  }
+
+  .lede{
+    max-width:60ch;
+    padding:22px 2px 0;
+    color:var(--ink-soft);
+    font-size:16px;
+  }
+
+  /* ---------- dimension-line divider ---------- */
+  .dim-divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:64px 0 28px;
+  }
+  .dim-divider .tick{
+    width:1px;
+    height:14px;
+    background:var(--line-strong);
+    flex:none;
+  }
+  .dim-divider .line{
+    flex:1;
+    height:1px;
+    background:var(--line-strong);
+    position:relative;
+  }
+  .dim-divider .label{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink);
+    white-space:nowrap;
+    padding:0 2px;
+  }
+  .dim-divider .idx{ color:var(--blue); margin-right:8px; }
+
+  section{ padding-bottom:8px; }
+
+  /* ---------- summary ---------- */
+  #summary p{
+    max-width:66ch;
+    font-size:16px;
+    color:var(--ink);
+  }
+
+  /* ---------- projects ---------- */
+  .project{
+    display:grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap:32px;
+    padding:28px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .project:last-child{ border-bottom:none; }
+
+  .project-figure{
+    border:1px solid var(--line-strong);
+    background:var(--paper-dim);
+    position:relative;
+    aspect-ratio: 4 / 3;
+    overflow:hidden;
+  }
+  .project-figure svg{ width:100%; height:100%; display:block; }
+  .fig-caption{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    display:flex;
+    justify-content:space-between;
+    padding:5px 8px;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.06em;
+    color:var(--blue-soft);
+    background:linear-gradient(to top, rgba(241,240,234,0.9), transparent);
+    text-transform:uppercase;
+  }
+
+  .project-body .eyebrow{
+    display:block;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--rust);
+    margin-bottom:8px;
+  }
+  .project-body h3{
+    margin:0 0 10px;
+    font-size:21px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .project-body p{
+    margin:0 0 14px;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+  .spec-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 10px;
+    margin-top:12px;
+  }
+  .spec-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.03em;
+    color:var(--blue);
+    border:1px solid var(--blue-soft);
+    padding:3px 8px;
+    border-radius:2px;
+  }
+
+  .more-work{
+    margin-top:8px;
+    padding:20px;
+    border:1px dashed var(--line-strong);
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+  .more-work strong{ color:var(--ink); }
+
+  /* ---------- skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .skill-group h4{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin:0 0 12px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .skill-group ul{
+    list-style:none;
+    margin:0; padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .skill-group li{
+    font-size:14.5px;
+    padding-left:14px;
+    position:relative;
+  }
+  .skill-group li::before{
+    content:"";
+    position:absolute;
+    left:0; top:8px;
+    width:6px; height:1px;
+    background:var(--rust);
+  }
+
+  /* ---------- education / activities ---------- */
+  .entry{
+    display:grid;
+    grid-template-columns: 140px 1fr;
+    gap:20px;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .entry:last-child{ border-bottom:none; }
+  .entry .when{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    padding-top:2px;
+  }
+  .entry h4{ margin:0 0 4px; font-size:15.5px; }
+  .entry .org{ color:var(--ink-soft); font-size:13.5px; margin-bottom:6px; }
+  .entry p{ margin:0; font-size:14.5px; color:var(--ink-soft); }
+
+  /* ---------- contact ---------- */
+  .contact-block{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:8px;
+  }
+  .contact-btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.02em;
+    text-decoration:none;
+    color:var(--ink);
+    border:1px solid var(--ink);
+    padding:12px 18px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .contact-btn:hover{ background:var(--ink); color:var(--paper); }
+  .contact-btn.primary{ background:var(--blue); color:var(--paper); border-color:var(--blue); }
+  .contact-btn.primary:hover{ background:var(--ink); border-color:var(--ink); }
+
+  footer{
+    margin-top:70px;
+    padding:24px 0 48px;
+    border-top:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    color:var(--blue-soft);
+    text-transform:uppercase;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (max-width: 720px){
+    .tb-grid{ grid-template-columns:1fr 1fr; }
+    .tb-name{ grid-column:1 / 3; grid-row:1; border-right:none; border-bottom:1px solid var(--ink); }
+    .project{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .entry{ grid-template-columns:1fr; gap:4px; }
+    .index-nav .wrap{ font-size:10.5px; gap:2px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="index-nav" aria-label="Section index">
+  <div class="wrap">
+    <a href="#summary"><span class="idx">01</span>Summary</a>
+    <a href="#projects"><span class="idx">02</span>Projects</a>
+    <a href="#skills"><span class="idx">03</span>Skills</a>
+    <a href="#education"><span class="idx">04</span>Education</a>
+    <a href="#contact"><span class="idx">05</span>Contact</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="title-block">
+    <div class="tb-grid">
+      <div class="tb-cell tb-name">
+        <h1>IMIEBARA DAMINABO</h1>
+        <p>Mechanical Engineering Student — Aerospace Minor</p>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">Sheet</span>
+        <span class="tb-value">1 / 1</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">Rev</span>
+        <span class="tb-value">A</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">Scale</span>
+        <span class="tb-value">NTS</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">Location</span>
+        <span class="tb-value">Lubbock, TX</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">Institution</span>
+        <span class="tb-value">Texas Tech University</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">Status</span>
+        <span class="tb-value">Available Su 2026</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">Drawn By</span>
+        <span class="tb-value">I. Daminabo</span>
+      </div>
+    </div>
+
+    <p class="lede">
+      Structural design and analysis for aerostructures and rocket components — from CAD model
+      to load case. Currently pursuing an Aerospace &amp; Defense internship for Summer 2026.
+    </p>
+  </header>
+
+  <section id="summary">
+    <div class="dim-divider">
+      <span class="tick"></span>
+      <span class="line"></span>
+      <span class="label"><span class="idx">01</span>Summary</span>
+      <span class="line"></span>
+      <span class="tick"></span>
+    </div>
+    <p>
+      I'm a mechanical engineering student at Texas Tech University with a minor in aerospace
+      engineering, working across CAD modeling, structural analysis, and design for manufacturability.
+      Most of my hands-on design work comes from competition teams — Raider Aerospace Society's
+      Pegasus and Space Raiders programs — where I help design components that have to survive
+      real flight loads, not just look right on screen. I model in SolidWorks and Onshape, lean on
+      Python when I need to move faster than the GUI allows, and I'm comfortable taking a part from
+      a rough sketch through GD&amp;T-toleranced drawings.
+    </p>
+  </section>
+
+  <section id="projects">
+    <div class="dim-divider">
+      <span class="tick"></span>
+      <span class="line"></span>
+      <span class="label"><span class="idx">02</span>Projects</span>
+      <span class="line"></span>
+      <span class="tick"></span>
+    </div>
+
+    <div class="project">
+      <div class="project-figure">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Placeholder schematic of a bird-inspired drone wing">
+          <rect width="400" height="300" fill="#F1F0EA"/>
+          <g stroke="#2B4C7E" stroke-width="1.4" fill="none" opacity="0.85">
+            <path d="M40 190 C 110 140, 170 130, 200 150 C 230 130, 300 140, 360 190 C 300 175, 235 168, 200 178 C 165 168, 100 175, 40 190 Z"/>
+            <path d="M60 188 C 120 165, 170 158, 200 165" stroke-dasharray="3 4"/>
+            <path d="M340 188 C 280 165, 230 158, 200 165" stroke-dasharray="3 4"/>
+            <circle cx="200" cy="150" r="3" fill="#C1440E" stroke="none"/>
+          </g>
+          <g stroke="#B9B6A9" stroke-width="1">
+            <line x1="40" y1="215" x2="360" y2="215"/>
+            <line x1="40" y1="208" x2="40" y2="222"/>
+            <line x1="360" y1="208" x2="360" y2="222"/>
+          </g>
+          <text x="200" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5B616B">SPAN — REF</text>
+        </svg>
+        <div class="fig-caption">
+          <span>Fig. 01 — Placeholder</span>
+          <span>Render Pending</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="eyebrow">Aerostructures — Fall 2024</span>
+        <h3>Bird-Inspired Drone</h3>
+        <p>
+          Designed a biomimetic drone airframe modeled on avian wing geometry, aimed at improving
+          aerodynamic stability and fuel efficiency over a conventional fixed-wing layout. Worked
+          through the aerodynamic modeling alongside sensor integration so the wing could support
+          real-time flight adjustments rather than a static profile.
+        </p>
+        <p>
+          <strong style="color:var(--ink)">My role:</strong> aerodynamic modeling and wing geometry
+          development, coordinating with the sensor integration side of the team.
+        </p>
+        <div class="spec-row">
+          <span class="spec-tag">SolidWorks</span>
+          <span class="spec-tag">Aerodynamic Modeling</span>
+          <span class="spec-tag">Sensor Integration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-figure">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Placeholder schematic of a truck assembly">
+          <rect width="400" height="300" fill="#F1F0EA"/>
+          <g stroke="#2B4C7E" stroke-width="1.4" fill="none" opacity="0.85">
+            <rect x="70" y="130" width="150" height="45"/>
+            <rect x="220" y="105" width="90" height="70"/>
+            <line x1="220" y1="175" x2="220" y2="105"/>
+            <circle cx="110" cy="185" r="20"/>
+            <circle cx="270" cy="185" r="20"/>
+            <line x1="70" y1="175" x2="330" y2="175"/>
+          </g>
+          <g stroke="#B9B6A9" stroke-width="1">
+            <line x1="70" y1="225" x2="330" y2="225"/>
+            <line x1="70" y1="218" x2="70" y2="232"/>
+            <line x1="330" y1="218" x2="330" y2="232"/>
+          </g>
+          <text x="200" y="242" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5B616B">OVERALL LENGTH — REF</text>
+        </svg>
+        <div class="fig-caption">
+          <span>Fig. 02 — Placeholder</span>
+          <span>Render Pending</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="eyebrow">Design for Manufacturability — Dec 2024</span>
+        <h3>Truck Assembly</h3>
+        <p>
+          Modeled and integrated a detailed 3D truck assembly in SolidWorks as part of a mechanical
+          engineering design course, working through mate constraints, interference checks, and
+          design-for-manufacturability principles across the full assembly.
+        </p>
+        <p>
+          <strong style="color:var(--ink)">My role:</strong> full assembly modeling, from individual
+          part geometry through final mated assembly.
+        </p>
+        <div class="spec-row">
+          <span class="spec-tag">SolidWorks</span>
+          <span class="spec-tag">Assembly Constraints</span>
+          <span class="spec-tag">DfM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="more-work">
+      <strong>More work in progress —</strong> structural components for Spaceport America Cup /
+      IREC rockets and a competition banner plane (Pegasus, AIAA) through Raider Aerospace Society.
+      Write-ups coming as designs are finalized.
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="dim-divider">
+      <span class="tick"></span>
+      <span class="line"></span>
+      <span class="label"><span class="idx">03</span>Skills</span>
+      <span class="line"></span>
+      <span class="tick"></span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Technical</h4>
+        <ul>
+          <li>GD&amp;T</li>
+          <li>Aerostructures Design</li>
+          <li>Aerodynamic Modeling</li>
+          <li>Design for Manufacturability</li>
+          <li>Structural Analysis</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Software</h4>
+        <ul>
+          <li>SolidWorks — Part, Assembly, Simulation</li>
+          <li>Onshape CAD</li>
+          <li>Python</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Collaboration</h4>
+        <ul>
+          <li>Cross-disciplinary teamwork</li>
+          <li>Technical documentation</li>
+          <li>Process improvement</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="dim-divider">
+      <span class="tick"></span>
+      <span class="line"></span>
+      <span class="label"><span class="idx">04</span>Education &amp; Activities</span>
+      <span class="line"></span>
+      <span class="tick"></span>
+    </div>
+
+    <div class="entry">
+      <div class="when">Present</div>
+      <div>
+        <h4>B.S. Mechanical Engineering, Minor in Aerospace Engineering</h4>
+        <div class="org">Texas Tech University — GPA 3.48 · Dean's List, Fall 2024 &amp; Spring 2025</div>
+        <p>Relevant coursework: Calculus III w/ Applications, Principles of Physics II, Computational Thinking &amp; Data Science, Bio-Inspired Design, Computer-Aided Analysis.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">05/2024</div>
+      <div>
+        <h4>Associate Degree in Liberal Arts</h4>
+        <div class="org">Houston Community College — GPA 3.66 (dual-enrolled, transfer)</div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">09/2025 – Present</div>
+      <div>
+        <h4>Raider Aerospace Society — Structures &amp; Aerostructures Design</h4>
+        <div class="org">Pegasus (banner plane, AIAA) &amp; Space Raiders (rocketry)</div>
+        <p>Structural design for aircraft and rockets using Onshape. Pegasus: material selection to balance speed, weight, and drag under AIAA guidelines. Space Raiders: structural components rated for high-load flight, competing at Spaceport America Cup and IREC.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">Ongoing</div>
+      <div>
+        <h4>Professional Memberships</h4>
+        <div class="org">ASME · National Society of Black Engineers (NSBE)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="dim-divider">
+      <span class="tick"></span>
+      <span class="line"></span>
+      <span class="label"><span class="idx">05</span>Contact</span>
+      <span class="line"></span>
+      <span class="tick"></span>
+    </div>
+    <p style="max-width:60ch; color:var(--ink-soft);">
+      Open to Aerospace &amp; Defense internship opportunities for Summer 2026. Reach out directly
+      or connect on LinkedIn.
+    </p>
+    <div class="contact-block">
+      <a class="contact-btn primary" href="mailto:Imiebaradaminabo@yahoo.com">Email Me</a>
+      <a class="contact-btn" href="https://www.linkedin.com/in/imiebara-daminabo-2a92b327b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="contact-btn" href="Resume_Imiebara_Daminabo.pdf" download>Download Resume</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Imiebara Daminabo — Mechanical Engineering</span>
+    <span>Sheet 1 of 1 — Rev A</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
+%PDF-1.4
+%���� ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 6 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Times-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Times-Roman /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (mailto:imiebaradaminabo@yahoo.com)
+>> /Border [ 0 0 0 ] /Rect [ 179.469 732.4 294.489 743.2 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Times-Italic /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+7 0 obj
+<<
+/Annots [ 5 0 R ] /Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+8 0 obj
+<<
+/PageMode /UseNone /Pages 10 0 R /Type /Catalog
+>>
+endobj
+9 0 obj
+<<
+/Author (\(anonymous\)) /CreationDate (D:20260814022033+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20260814022033+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+>>
+endobj
+10 0 obj
+<<
+/Count 1 /Kids [ 7 0 R ] /Type /Pages
+>>
+endobj
+11 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2589
+>>
+stream
+Gau`U>BAd`(4OT53)@4u#98*po!AnRh9:Q?%&S5\X*>5b!-NZt,eGj3c&^a,)&o%^-C`a*<?t\p\a)<nld3V3Y.ji?i+<I#+*Gp>R'/ca1^iHT0V2YLEM;iFRL\s@>;L4[54,AJI!pPNoo^)^Nf]8%\teK],o*30eb]5.0$aW59d3&nKG,2bLrEnm>f-D#bl8!?g-0'G.t6dM9qu+rQtsI?3PAaJ=P"kVX,eS9U_nfed(7JfbJ_/6_u+`R$P_b>gC"_^jn[MgCm%3XP:0eYNCI:D%(^W&*[$6Q+Ct"*%9P1U>d=((T[4"*<N6E!80\3od`p5Zl"7)PU%G=aEMjYp'r>8Qp@[Iuo-RhZ\@:QlI\m;*dGAfjWB9uQ+^q]R\n9X+<*IV&#@.1Pn*o#.McfokJaLOn+aB%gjk*="Tr+/V;p5BX>?>W5r=+UO:I5o=CDKjk=hFs$Ac[li+=YP!T1%VH^O^;Xqa%c#kmeb:\cEFr96h_i`2C$'k`gb0+XMM1;u,@UNPkjVk_dB3(+*b#32J_Q)n$Kc8iV&u'N'm!CcE>ls4eeq)Z)>k(;nK>5sPTXa,gU!g.OaJr0Hi!TkJpE3b4.rI,p*E,ib,%I[Y7+g9>*Z`$,o<Dp.OE#TSJ]VL\3E9k'spFrR/Y;O56f"7Mh8@4jf2%4t%Y'(,liZCaU3k^LVQbhIi1;OrW^fnu^a9,=8p'Pf!uY_t5fI>F&:@Z[eJb-7^AGR,n(UdC3?/3ljL5e>oG[bcNrEEu#\P8<"%49ZPgLXO'ogVT7(CJH(ISI7a(lno$phcu-1;6Z+q%Ga&$Mt=StXnSQ'2nB0D.Olo-<UhY,oa"64fR3g]<X?&NA,i?>B&D#@Gk*;BbSm7-XnB:0?<88UKXL*"P4,T8/Ro<]f=$WUjUtd?e(bLa6UQh#A-JQs#://dAiseF<$HqLcj1I,63<#D+lJZCoXYJ2O!G,[$<V-RD$;Kc_q*bpSU1gCB(]T[)J2h^&p[1eQ_u(@E/jj]A6RSaf*@a^(='HX'L?sl*E-0*lPZUZffDo!>qk:Q5gO+7Ih2aY@?PUr*t[Y=@7W^L$SqgIaTNZf^o`,%g;Nr(ES6(.[$]1J+ViEqG8iq"?_3>ujSBEb,tlc3o[\DB3EDUD"4dc-.=IY'/mVB6gr*=C]jXKF&rS@%<'n9M_&>th4"^n[dG<h10&Ob38W5t\=A^4`*F/"`0!B>d0B5\F7&hT*q1eI=5ZJL2"-4QhL'm>`6EI%=Q0:@@WLrb%U&(1ZObu92Tb4<ek=MZ*,LAc7<f4/>/5F5*3o0)9%o@[L16H$h5QaMZ//.Y0_1]4nDZNn+.@fB]ll"EkWj:UMPq]:`!\7?.`+Knn(loM?$E7pr;MB\F;bZ\QYT1o,6N@W9(/hpi@>Dib.FS2"UB6+0Kka]kOQ2Qk\7j,IM8bAC2hN8D)jE@WCL9Y<XM@YDoq]hEC[A4[$q(&1rVQ223;:^0H+Rj,K,591()HKFKt"`Z2iItVbi2_+^;7e9Z-7EN_M)QAX#RAiIdZ2t4m/pUA%b>4P_\u^i>ns5^*8,,85NCH&:t;'f2J3%D3G=<XkCsBDrjOr4\I9t56TEZH0(#Y#bL)^_iEk&msg4\!R_*QKJbU;iRNfkV#+V-<Sjd8L-SfjVNT0k$j*(&D#M$V0Ymr$HN4@j=M5!aAn!,c)MsZ;aIs8F(80;j,:[_kW0j=X?kjk,@[@dV8,SG/[duPLmraoYkdYt)^o,R8I#D1A%`GsK*$CO_1&eA#\:()L0+,/#g3hjRmi'H%?=`::7=%8\.+G0lq^_i=*Q"CU6_4o;=3M8P.S.WE87[$29G-!Yp"r>FSEo-BHRQ(uK7oDdO!Seg#s3Jk0Me-cZcPghS!)U&PWYI3r]QZF`eX(_0p)53[mtecmV"`S5#:Ul$W[c;SsR2dVq3c<I/Q,k,M5c\8o*["[7AV7Mq6,F(7/ri!ki=\g`8osY[Lt5foA/4h@lqudr$/u^-3T_LYPpRB6SGl6m`\9lJB%YU"Nk@RP-sED=Ib8Sj`mjgM<1pb-63rE%$M^JV.cra>1j\+fW`Wo"1L&HA$:1P?"WAO\Z2#IbIn_(ZcK3DV[[5gaH8gM+D(bp@aa<m!%eO%jR'+.8l`%/P1mq.;VA',mi^<2:>]A9I41/[mW%Z:fK;W/NR'$AHs`H(P>8(F@hQ"\k-]e%GL;:AYQ=<3s/7/)UuD+1SlGU>sg&M`B*[,5gCd_r^!)d=4@Ni&ekKMg;Ko"'eB+eKNLI_!\$<VeYOD5"%u411)gbM<YWQhH67)l(Ts\Jq35EIfT+OGPNnK'^X6tGZgsD>i82=j$'*--W<Q1/*,dm(o9_2ME2[g<-7"s>X1Q,k2rc]%J<4G(c[+hrr$(6hamJKKQIBeZqB!V[::s(OW`-JQ64Ta4l:Tb"H7s>Jr)U_9JOXn/*uAM`[!WrL3n,;$7lAA^2-N_NVnBoI/V\"Q099g092.'BV%87.a')O#_I,8FGbYd!'ZE%h=[Jnu\q6bq\D*jL,X*`chLCj<#LGuTO!PmjpI(R&$!GKWR.),lPXKQ=g4n%Z&0u]Oq]&$n%Ta<NN[a_)@8tADHeIB;^Ukr1=T~>endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000061 00000 n 
+0000000122 00000 n 
+0000000229 00000 n 
+0000000337 00000 n 
+0000000446 00000 n 
+0000000623 00000 n 
+0000000733 00000 n 
+0000000946 00000 n 
+0000001015 00000 n 
+0000001295 00000 n 
+0000001355 00000 n 
+trailer
+<<
+/ID 
+[<9cc22de46fae86ed95210882422ccd1f><9cc22de46fae86ed95210882422ccd1f>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 9 0 R
+/Root 8 0 R
+/Size 12
+>>
+startxref
+4036
+%%EOF
